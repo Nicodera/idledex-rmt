@@ -1,0 +1,89 @@
+@font-face{font-family:"Lilita";src:url(assets/fonts/lilita.woff) format("woff");font-display:block}
+@font-face{font-family:"Nunito";src:url(assets/fonts/nunito.woff) format("woff");font-weight:200 1000;font-display:block}
+:root{--bg:#01072b;--panel:#12204a;--panel2:#18295a;--line:#2a3d78;--gold:#ffcc33;--gold2:#ff9d1c;--txt:#e9eefc;--mut:#8fa0cc}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+html{background:#01072b}
+body{margin:0;background:radial-gradient(1200px 600px at 50% -10%,#0a1650 0,var(--bg) 60%) fixed;color:var(--txt);font:600 16px/1.4 "Nunito",system-ui,sans-serif;min-height:100vh}
+.top{text-align:center;padding:22px 16px 6px}
+.top .logo{display:block;width:min(320px,78vw);height:auto;margin:0 auto 10px}
+.top h1{margin:0;font:400 34px "Lilita",sans-serif;letter-spacing:.5px}
+.top h1 span{color:var(--gold)}
+.top p{margin:4px 0 0;color:var(--mut);font-size:14px}
+.layout{display:grid;gap:18px;max-width:1180px;margin:14px auto 0;padding:0 14px 28px;grid-template-columns:1fr}
+@media(min-width:900px){.layout{grid-template-columns:430px 1fr;align-items:start}.preview{position:sticky;top:14px}}
+.panel{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 8px 30px #0006}
+.field{margin-bottom:16px}
+.field:last-child{margin-bottom:0}
+label{display:block;font-weight:800;font-size:14px;margin-bottom:6px;letter-spacing:.3px}
+label small{color:var(--mut);font-weight:600}
+input[type=text],input[type=number]{width:100%;background:#0b1635;border:1.5px solid var(--line);border-radius:12px;color:var(--txt);padding:12px 13px;font:700 16px "Nunito",sans-serif;outline:none;-webkit-appearance:none;appearance:none}
+input:focus{border-color:var(--gold);box-shadow:0 0 0 3px #ffcc3326}
+input::placeholder{color:#5f719f;font-weight:600}
+.combo{position:relative}
+.list{position:absolute;z-index:20;left:0;right:0;top:calc(100% + 4px);max-height:320px;overflow:auto;margin:0;padding:4px;list-style:none;background:#0d1a40;border:1.5px solid var(--gold);border-radius:12px;box-shadow:0 12px 30px #000a;-webkit-overflow-scrolling:touch}
+.list li{display:flex;align-items:center;gap:10px;padding:6px 10px;border-radius:8px;cursor:pointer;font-weight:700}
+.list li img{width:40px;height:40px;image-rendering:pixelated;flex:none;object-fit:contain}
+.list li.item img{width:28px;height:28px}
+.list li small{margin-left:auto;color:var(--mut);font-size:12px;text-align:right}
+.list li.on,.list li:hover{background:#22377a}
+.list li.grp{cursor:default;color:var(--gold);font:400 13px "Lilita",sans-serif;letter-spacing:1px;text-transform:uppercase;padding:8px 10px 2px;background:none!important}
+.list li.none{color:var(--mut)}
+.clear{position:absolute;right:6px;top:6px;width:36px;height:36px;border:0;border-radius:10px;background:#22377a;color:var(--txt);font-size:22px;line-height:1;cursor:pointer}
+#item{padding-right:48px}
+.pokeinfo{display:flex;align-items:center;gap:12px;margin-top:10px;padding:8px 12px;background:#0b1635;border:1.5px solid var(--line);border-radius:12px}
+.pokeinfo img{width:72px;height:72px;image-rendering:pixelated}
+.pokeinfo b{font:400 22px "Lilita",sans-serif}
+.types{display:flex;gap:6px;margin-top:4px;flex-wrap:wrap}
+.tp{display:inline-block;padding:2px 12px;border-radius:99px;font:400 13px "Lilita",sans-serif;letter-spacing:1px;text-transform:uppercase;color:#fff;text-shadow:0 1px 1px #0006}
+.row2{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px}
+.chk{display:flex;align-items:center;gap:8px;margin:0;font-weight:700;cursor:pointer}
+.chk input{width:20px;height:20px;accent-color:var(--gold)}
+.seg{display:flex;border:1.5px solid var(--line);border-radius:12px;overflow:hidden}
+.seg button{background:#0b1635;color:var(--mut);border:0;padding:8px 16px;font:800 20px "Nunito",sans-serif;cursor:pointer;min-width:48px}
+.seg button.on{background:var(--gold);color:#241800}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.chips button{background:#0b1635;border:1.5px solid var(--line);color:var(--txt);border-radius:99px;padding:6px 12px;font:700 14px "Nunito",sans-serif;cursor:pointer}
+.chips button.on{border-color:var(--gold);color:var(--gold)}
+.stars{display:flex;gap:4px;justify-content:space-between}
+.stars button{flex:1;min-width:0;background:#0b1635;border:1.5px solid var(--line);border-radius:12px;padding:6px 0 4px;cursor:pointer;color:var(--txt);font:800 12px "Nunito",sans-serif;display:flex;flex-direction:column;align-items:center;gap:1px}
+.stars button svg{width:26px;height:26px}
+.stars button.on{border-color:var(--gold);background:#2a2a14}
+.stars button.on svg path{fill:var(--gold);stroke:var(--gold2)}
+.stars button svg path{fill:none;stroke:#5f719f;stroke-width:1.6;stroke-linejoin:round}
+.starlabel{font-style:normal;color:var(--gold);font-family:"Lilita",sans-serif;font-weight:400;letter-spacing:1px;margin-left:6px}
+.ivs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
+.iv{background:#0b1635;border:1.5px solid var(--line);border-radius:12px;padding:6px 8px 8px}
+.iv.max{border-color:var(--gold);background:#2a2a14}
+.iv label{margin:0 0 4px;font-size:12px;color:var(--mut);display:flex;justify-content:space-between;align-items:center}
+.iv.max label{color:var(--gold)}
+.iv input{padding:8px;text-align:center;font-size:18px}
+.iv button{border:0;background:#22377a;color:var(--txt);border-radius:7px;font:800 11px "Nunito",sans-serif;padding:2px 7px;cursor:pointer}
+.badge31{display:inline-block;margin-left:8px;padding:0 12px;border-radius:99px;background:linear-gradient(180deg,var(--gold),var(--gold2));color:#241800;font:400 17px "Lilita",sans-serif}
+.badge31:empty{display:none}
+#card{display:block;width:100%;height:auto;border-radius:12px;background:#01072b}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.btn{flex:1 1 130px;border:1.5px solid var(--line);background:#0b1635;color:var(--txt);border-radius:12px;padding:13px 14px;font:800 16px "Nunito",sans-serif;cursor:pointer}
+.btn.primary{background:linear-gradient(180deg,var(--gold),var(--gold2));color:#241800;border-color:var(--gold)}
+.btn:active{transform:translateY(1px)}
+.hint{margin:10px 0 0;color:var(--mut);font-size:13px;text-align:center}
+.foot{text-align:center;color:#5f719f;font-size:12px;padding:0 12px 24px}
+.modal{position:fixed;inset:0;z-index:50;background:#000c;display:flex;align-items:center;justify-content:center;padding:14px}
+.modal[hidden]{display:none}
+.modal-box{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;max-width:560px;width:100%;max-height:100%;overflow:auto;text-align:center}
+.modal-box img{width:100%;height:auto;border-radius:10px;margin:8px 0 12px;-webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto}
+[hidden]{display:none!important}
+
+select{width:100%;background:#0b1635;border:1.5px solid var(--line);border-radius:12px;color:var(--txt);padding:12px 13px;font:700 16px "Nunito",sans-serif;outline:none;-webkit-appearance:none;appearance:none;background-image:linear-gradient(45deg,transparent 50%,#8fa0cc 50%),linear-gradient(135deg,#8fa0cc 50%,transparent 50%);background-position:calc(100% - 22px) 50%,calc(100% - 15px) 50%;background-size:7px 7px,7px 7px;background-repeat:no-repeat}
+select:focus{border-color:var(--gold);box-shadow:0 0 0 3px #ffcc3326}
+.row3{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;flex-wrap:wrap}
+.lvl{display:flex;align-items:center;gap:8px}
+.lvl label{margin:0}
+.lvl input{width:110px!important;padding:8px 10px!important;text-align:center}
+.vals{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.val{display:flex;align-items:center;gap:8px;background:#0b1635;border:1.5px solid var(--line);border-radius:12px;padding:4px 6px 4px 12px}
+.val label{margin:0;min-width:46px;color:var(--gold);font-size:14px}
+.val input{border:0!important;background:transparent!important;padding:8px 6px!important;box-shadow:none!important}
+.val:focus-within{border-color:var(--gold);box-shadow:0 0 0 3px #ffcc3326}
+.err{margin:8px 0 0;color:#ff7b7b;font-weight:800;font-size:14px}
+#valorField.bad .val{border-color:#ff5c5c}

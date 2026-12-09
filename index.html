@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#01072b">
+<title>idleDEX RMT · Gerador de anúncio</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <img class="logo" src="assets/gt-logo.svg" alt="Global Trade · idleDEX Community">
+  <h1>Gerador de <span>anúncio</span></h1>
+  <p>Preencha os dados, baixe a imagem e poste no grupo.</p>
+</header>
+
+<main class="layout">
+  <form class="panel form" id="form" autocomplete="off" onsubmit="return false">
+
+    <div class="field">
+      <label for="poke">Pokémon</label>
+      <div class="combo">
+        <input id="poke" type="text" placeholder="Digite para buscar (ex: Rampardos)" autocapitalize="off" autocorrect="off" spellcheck="false" role="combobox" aria-expanded="false">
+        <ul class="list" id="pokeList" role="listbox" hidden></ul>
+      </div>
+      <div class="pokeinfo" id="pokeInfo" hidden>
+        <img id="pokeThumb" alt="">
+        <div>
+          <b id="pokeTitle"></b>
+          <div class="types" id="pokeTypes"></div>
+        </div>
+      </div>
+      <div class="row3">
+        <label class="chk"><input type="checkbox" id="shiny"> Shiny ✨</label>
+        <div class="seg" id="gender" role="group" aria-label="Gênero">
+          <button type="button" data-v="" class="on">–</button>
+          <button type="button" data-v="m">♂</button>
+          <button type="button" data-v="f">♀</button>
+        </div>
+        <div class="lvl">
+          <label for="level">Nível</label>
+          <input id="level" type="number" inputmode="numeric" min="1" max="999" placeholder="Ex: 114">
+        </div>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="nature">Nature <small>(em inglês, opcional)</small></label>
+      <select id="nature"><option value="">Sem nature</option></select>
+    </div>
+
+    <div class="field">
+      <label for="ability">Habilidade</label>
+      <input id="ability" type="text" placeholder="Ex: Mold Breaker" maxlength="40">
+      <div class="chips" id="abilityChips"></div>
+    </div>
+
+    <div class="field">
+      <label>Estrelas <em id="starLabel" class="starlabel"></em></label>
+      <div class="stars" id="stars"></div>
+    </div>
+
+    <div class="field">
+      <label for="seller">Vendedor <small>(seu nome no idleDEX)</small></label>
+      <input id="seller" type="text" maxlength="24" placeholder="Seu nick no jogo">
+    </div>
+
+    <div class="field">
+      <label for="item">Item <small>(opcional)</small></label>
+      <div class="combo">
+        <input id="item" type="text" placeholder="Sem item (toque para escolher)" autocapitalize="off" autocorrect="off" spellcheck="false">
+        <button type="button" class="clear" id="itemClear" aria-label="Remover item" hidden>×</button>
+        <ul class="list" id="itemList" role="listbox" hidden></ul>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="ot">OT <small>(treinador original, opcional)</small></label>
+      <input id="ot" type="text" maxlength="24" placeholder="Ex: Marquinhos">
+    </div>
+
+    <div class="field">
+      <label>IVs <small>(0–31)</small> <b class="badge31" id="badge31"></b></label>
+      <div class="ivs" id="ivs"></div>
+      <label class="chk"><input type="checkbox" id="hideOthers"> Ocultar IVs que não são 31 na imagem</label>
+    </div>
+
+    <div class="field" id="valorField">
+      <label>Valor <small>(obrigatório: pelo menos uma moeda)</small></label>
+      <div class="vals">
+        <div class="val"><label for="v-brl">R$</label><input id="v-brl" type="text" inputmode="decimal" maxlength="16" placeholder="Ex: 100"></div>
+        <div class="val"><label for="v-gold">Gold</label><input id="v-gold" type="text" maxlength="16" placeholder="Ex: 500"></div>
+        <div class="val"><label for="v-silver">Silver</label><input id="v-silver" type="text" maxlength="16" placeholder="Ex: 20"></div>
+        <div class="val"><label for="v-trade">Trade</label><input id="v-trade" type="text" maxlength="30" placeholder="Ex: shiny"></div>
+      </div>
+      <p class="err" id="valorErr" hidden>Informe o valor em pelo menos uma moeda</p>
+    </div>
+  </form>
+
+  <section class="preview">
+    <div class="panel">
+      <canvas id="card" width="1440" height="1080"></canvas>
+      <div class="actions">
+        <button class="btn primary" id="btnDownload" type="button">Baixar imagem</button>
+        <button class="btn" id="btnShare" type="button" hidden>Compartilhar</button>
+        <button class="btn" id="btnOpen" type="button">Abrir imagem</button>
+      </div>
+      <p class="hint">No iPhone: toque em “Abrir imagem” e segure a imagem para salvar.</p>
+    </div>
+  </section>
+</main>
+
+<div class="modal" id="modal" hidden>
+  <div class="modal-box">
+    <p>Segure a imagem para salvar ou compartilhar.</p>
+    <img id="modalImg" alt="Anúncio gerado">
+    <button class="btn primary" id="modalClose" type="button">Fechar</button>
+  </div>
+</div>
+
+<footer class="foot">Projeto da comunidade Global Trade · não afiliado ao idleDEX</footer>
+<script src="app.js"></script>
+</body>
+</html>
